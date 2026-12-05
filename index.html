@@ -1,0 +1,1046 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251d">
+<title>Christmas Transmission | Aldair Contreras</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pine: #10251d;
+    --pine2: #18372a;
+    --cream: #f2ead8;
+    --paper: #e9dfc9;
+    --red: #b74436;
+    --gold: #d4ad68;
+    --muted: #a9b4a7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--pine);
+    color: var(--cream);
+    font-family: "Space Grotesk", sans-serif;
+    overflow-x: hidden;
+}
+
+/* TEXTURA */
+
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    opacity: .10;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+/* ENCABEZADO */
+
+.topbar {
+    height: 76px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.brand {
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.brand-mark {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.brand-dot {
+    color: var(--red);
+}
+
+.top-note, .year, .eyebrow,
+.tiny-note, .panel-label,
+.panel-caption, .side-index,
+.special-number, footer {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .13em;
+}
+
+.top-note {
+    color: #c2cabb;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #9fb78b;
+    border-radius: 50%;
+    margin-right: 9px;
+    box-shadow: 0 0 12px #9fb78b;
+}
+
+.year {
+    color: var(--gold);
+}
+
+/* HERO */
+
+main {
+    max-width: 1440px;
+    margin: auto;
+}
+
+.hero {
+    min-height: 690px;
+    padding: 88px 9% 100px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 5%;
+    position: relative;
+}
+
+.eyebrow {
+    color: #b6c2b4;
+    margin-bottom: 27px;
+}
+
+.eyebrow span {
+    color: var(--gold);
+}
+
+h1, h2 {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    letter-spacing: -.055em;
+}
+
+h1 {
+    font-size: clamp(62px, 8vw, 112px);
+    line-height: .91;
+    margin-bottom: 32px;
+}
+
+h1 em, h2 em {
+    color: var(--gold);
+}
+
+.red-star {
+    color: var(--red);
+    font-size: .35em;
+    vertical-align: top;
+    margin-left: 8px;
+}
+
+.intro {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.message {
+    color: #c1cbbd;
+    line-height: 1.8;
+    max-width: 510px;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.primary-btn {
+    border: 0;
+    background: var(--red);
+    color: white;
+    padding: 15px 21px;
+    font: 600 13px "Space Grotesk";
+    cursor: pointer;
+    transition: .25s;
+}
+
+.primary-btn:hover {
+    background: #d05b49;
+    transform: translateY(-3px);
+}
+
+.primary-btn span {
+    margin-left: 22px;
+    font-size: 17px;
+}
+
+.tiny-note {
+    font-size: 8px;
+    color: #8f9e8e;
+}
+
+/* ILUSTRACIÓN NAVIDEÑA */
+
+.art-panel {
+    height: 480px;
+    max-width: 470px;
+    width: 100%;
+    justify-self: end;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        #315340 0,
+        #1b3b2c 48%,
+        #122a20 100%
+    );
+    border: 1px solid #d6b87555;
+    box-shadow: 18px 18px 0 #091810;
+}
+
+.panel-label {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    color: #b4c2af;
+    font-size: 8px;
+    z-index: 5;
+}
+
+.moon {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #d9bd82;
+    right: 65px;
+    top: 78px;
+    box-shadow: 0 0 60px #d9bd8240;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid #e7d5a32c;
+    border-radius: 50%;
+    width: 330px;
+    height: 330px;
+    left: 50%;
+    top: 48%;
+    transform: translate(-50%, -50%);
+}
+
+.orbit-two {
+    width: 400px;
+    height: 400px;
+}
+
+.tree {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 72px;
+    width: 0;
+    height: 0;
+    border-left: 135px solid transparent;
+    border-right: 135px solid transparent;
+    border-bottom: 270px solid #0d241a;
+}
+
+.tree:before, .tree:after {
+    content: "";
+    position: absolute;
+    left: -105px;
+    border-left: 105px solid transparent;
+    border-right: 105px solid transparent;
+    border-bottom: 210px solid #173b29;
+    top: 65px;
+}
+
+.tree:after {
+    left: -77px;
+    border-left: 77px solid transparent;
+    border-right: 77px solid transparent;
+    border-bottom: 150px solid #1d4932;
+    top: 125px;
+}
+
+.tree-back {
+    transform: translateX(-50%) scale(.7);
+    left: 27%;
+    bottom: 45px;
+    opacity: .6;
+}
+
+.tree-front {
+    border-bottom-color: #102b1e;
+    z-index: 2;
+}
+
+.tree-front i {
+    position: absolute;
+    z-index: 3;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--red);
+    top: 90px;
+    left: -22px;
+    box-shadow:
+        42px 55px 0 var(--gold),
+        -55px 105px 0 #b74436,
+        38px 155px 0 #d4ad68,
+        -13px 195px 0 #b74436;
+}
+
+.tree-trunk {
+    position: absolute;
+    bottom: 38px;
+    left: calc(50% - 17px);
+    width: 34px;
+    height: 48px;
+    background: #76523a;
+    z-index: 1;
+}
+
+.ornament {
+    position: absolute;
+    z-index: 4;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 13px #d4ad68;
+    left: 47%;
+    top: 46%;
+}
+
+.o2 {
+    left: 59%;
+    top: 58%;
+    background: var(--red);
+    box-shadow: 0 0 13px #b74436;
+}
+
+.o3 {
+    left: 38%;
+    top: 68%;
+}
+
+.snow {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #f2ead8;
+    opacity: .7;
+    animation: drift 5s ease-in-out infinite;
+}
+
+.s1 { top: 35%; left: 20%; }
+.s2 { top: 63%; left: 79%; animation-delay: 1s; }
+.s3 { top: 25%; left: 72%; animation-delay: 2s; }
+.s4 { top: 77%; left: 28%; animation-delay: 3s; }
+.s5 { top: 47%; left: 88%; animation-delay: 1.5s; }
+
+@keyframes drift {
+    50% {
+        transform: translateY(24px);
+        opacity: .25;
+    }
+}
+
+.panel-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    justify-content: space-between;
+    color: #c0cbb9;
+    font-size: 8px;
+    z-index: 5;
+}
+
+.side-index {
+    position: absolute;
+    right: 2.5%;
+    top: 50%;
+    writing-mode: vertical-rl;
+    color: #718476;
+    font-size: 8px;
+}
+
+/* FRANJA */
+
+.ticker {
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--pine);
+    padding: 17px 0;
+    transform: rotate(-1deg) scale(1.02);
+}
+
+.ticker-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 34px;
+    white-space: nowrap;
+    font: 700 13px "DM Mono";
+    letter-spacing: .16em;
+}
+
+.ticker b {
+    color: var(--red);
+    font-size: 19px;
+}
+
+/* MENCIÓN ESPECIAL */
+
+.special {
+    margin: 125px 9%;
+    padding: 62px 7%;
+    background: var(--paper);
+    color: var(--pine);
+    display: grid;
+    grid-template-columns: .7fr 2fr .6fr;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+}
+
+.special-number {
+    color: #7b8978;
+    font-size: 9px;
+    align-self: start;
+}
+
+.eyebrow.red {
+    color: var(--red);
+    margin-bottom: 16px;
+}
+
+.special h2 {
+    font-size: clamp(48px, 6vw, 76px);
+    margin-bottom: 15px;
+}
+
+.special h2 span {
+    color: var(--red);
+}
+
+.special-content > p:not(.eyebrow) {
+    line-height: 1.8;
+    color: #455648;
+    max-width: 560px;
+    font-size: 15px;
+}
+
+.handwritten {
+    font-family: "Playfair Display";
+    font-style: italic;
+    font-size: 20px;
+    color: var(--red);
+    margin-top: 23px;
+}
+
+.special-stamp {
+    justify-self: end;
+    border: 1px solid #b74436;
+    border-radius: 50%;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: var(--red);
+    font: 9px "DM Mono";
+    letter-spacing: .1em;
+    transform: rotate(12deg);
+}
+
+.special-stamp strong {
+    font-size: 22px;
+}
+
+/* CIERRE */
+
+.closing {
+    padding: 60px 12% 110px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10%;
+}
+
+.closing h2 {
+    font-size: clamp(50px, 6vw, 78px);
+    line-height: 1;
+}
+
+.closing-right {
+    padding-top: 35px;
+    max-width: 470px;
+    color: #c1cbbd;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.closing-bold {
+    font-weight: 700;
+    color: var(--cream);
+    font-size: 18px;
+    margin-top: 28px;
+}
+
+.signature-line {
+    height: 1px;
+    background: #ffffff35;
+    width: 100%;
+    margin: 36px 0 18px;
+}
+
+.signature {
+    font-family: "DM Mono";
+    font-size: 11px;
+    line-height: 1.8;
+    color: #a8b5a6;
+}
+
+.signature strong {
+    font-family: "Space Grotesk";
+    font-size: 15px;
+    color: var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #ffffff20;
+    padding: 24px 6.5%;
+    display: flex;
+    justify-content: space-between;
+    color: #849487;
+    font-size: 8px;
+}
+
+footer b {
+    color: var(--red);
+    font-size: 14px;
+    margin: 0 6px;
+}
+
+/* VENTANA DEL MENSAJE */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #07140fe8;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+
+.modal.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-card {
+    background: var(--paper);
+    color: var(--pine);
+    max-width: 540px;
+    padding: 55px;
+    position: relative;
+    transform: translateY(15px);
+    transition: .25s;
+}
+
+.modal.open .modal-card {
+    transform: translateY(0);
+}
+
+.modal-card h2 {
+    font-size: 46px;
+    line-height: 1;
+    margin-bottom: 24px;
+}
+
+.modal-card h2 em {
+    color: var(--red);
+}
+
+.modal-card > p:not(.eyebrow) {
+    line-height: 1.8;
+    color: #455648;
+}
+
+.close-modal {
+    position: absolute;
+    right: 18px;
+    top: 12px;
+    border: 0;
+    background: none;
+    font-size: 30px;
+    color: var(--pine);
+    cursor: pointer;
+}
+
+.modal-sign {
+    font-family: "Playfair Display";
+    font-style: italic;
+    color: var(--red) !important;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 760px) {
+
+    .topbar {
+        height: 64px;
+        padding: 0 5%;
+    }
+
+    .top-note {
+        font-size: 7px;
+    }
+
+    .year {
+        font-size: 8px;
+    }
+
+    .hero {
+        padding: 65px 7% 85px;
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .hero h1 {
+        font-size: clamp(65px, 16vw, 94px);
+    }
+
+    .art-panel {
+        justify-self: center;
+        height: 410px;
+        max-width: 440px;
+    }
+
+    .side-index {
+        display: none;
+    }
+
+    .special {
+        margin: 85px 6%;
+        padding: 38px 8%;
+        grid-template-columns: 1fr;
+    }
+
+    .special-stamp {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        width: 75px;
+        height: 75px;
+        font-size: 7px;
+    }
+
+    .special h2 {
+        font-size: 55px;
+    }
+
+    .closing {
+        padding: 45px 8% 75px;
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .closing-right {
+        padding-top: 10px;
+    }
+
+    footer {
+        gap: 12px;
+        flex-wrap: wrap;
+        line-height: 1.6;
+    }
+
+    .modal-card {
+        padding: 42px 28px;
+    }
+
+    .modal-card h2 {
+        font-size: 38px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark">✳</span>
+        ACR<span class="brand-dot">.</span>
+    </a>
+
+    <div class="top-note">
+        <span class="live-dot"></span>
+        A LITTLE CHRISTMAS TRANSMISSION
+    </div>
+
+    <div class="year">2026 / XII</div>
+</header>
+
+<main>
+
+    <!-- PORTADA -->
+
+    <section class="hero">
+
+        <div class="hero-copy">
+
+            <p class="eyebrow">
+                <span>01</span> — TO: ENGLISH GROUP / 7TH SEMESTER
+            </p>
+
+            <h1>
+                Have a<br>
+                <em>merry</em> little<br>
+                Christmas<span class="red-star">✳</span>
+            </h1>
+
+            <p class="intro">
+                A todos los del grupo de Inglés de séptimo semestre:
+            </p>
+
+            <p class="message">
+                Que esta Navidad les regale un respiro después de tantas
+                clases, tareas, proyectos y días de andar sobreviviendo
+                al semestre.
+
+                Que nunca falten las risas, los buenos momentos y las
+                personas con quienes vale la pena compartirlos.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="primary-btn" id="openLetter">
+                    Abrir mensaje <span>↗</span>
+                </button>
+
+                <span class="tiny-note">
+                    MADE WITH CODE & A LITTLE CHRISTMAS SPIRIT
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- ÁRBOL HECHO CON CSS -->
+
+        <div class="art-panel">
+
+            <div class="panel-label">
+                FIG. 01 / WINTER, IN OUR OWN WAY
+            </div>
+
+            <div class="orbit"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="moon"></div>
+
+            <div class="tree tree-back"></div>
+            <div class="tree tree-front">
+                <i></i>
+            </div>
+
+            <div class="tree-trunk"></div>
+
+            <div class="ornament"></div>
+            <div class="ornament o2"></div>
+            <div class="ornament o3"></div>
+
+            <div class="snow s1"></div>
+            <div class="snow s2"></div>
+            <div class="snow s3"></div>
+            <div class="snow s4"></div>
+            <div class="snow s5"></div>
+
+            <div class="panel-caption">
+                <span>DECEMBER FEELS</span>
+                <span>✦ 2026</span>
+            </div>
+
+        </div>
+
+        <div class="side-index">
+            A SMALL NOTE BEFORE THE YEAR ENDS
+        </div>
+
+    </section>
+
+    <!-- FRANJA -->
+
+    <section class="ticker">
+
+        <div class="ticker-track">
+            <span>MERRY CHRISTMAS</span>
+            <b>✳</b>
+            <span>FELICES FIESTAS</span>
+            <b>✳</b>
+            <span>GOOD VIBES ONLY</span>
+            <b>✳</b>
+            <span>MERRY CHRISTMAS</span>
+            <b>✳</b>
+            <span>FELICES FIESTAS</span>
+            <b>✳</b>
+        </div>
+
+    </section>
+
+    <!-- FELICITACIÓN ESPECIAL -->
+
+    <section class="special" id="special">
+
+        <div class="special-number">
+            02 / SPECIAL MENTION
+        </div>
+
+        <div class="special-content">
+
+            <p class="eyebrow red">
+                A LITTLE EXTRA SHOUT-OUT
+            </p>
+
+            <h2>
+                Raul <span>Rangel.</span>
+            </h2>
+
+            <p>
+                Y una felicitación especial para Raul Rangel.
+                Que te la pases excelente, que cierres el año con todo
+                y que el próximo venga cargado de cosas buenas.
+
+                ¡Un abrazo, Raul!
+            </p>
+
+            <div class="handwritten">
+                This one's for you <span>✳</span>
+            </div>
+
+        </div>
+
+        <div class="special-stamp">
+            SPECIAL<br>
+            DELIVERY<br>
+            <strong>✳</strong>
+        </div>
+
+    </section>
+
+    <!-- MENSAJE FINAL -->
+
+    <section class="closing">
+
+        <div class="closing-left">
+
+            <p class="eyebrow">
+                <span>03</span> — BEFORE WE LOG OFF
+            </p>
+
+            <h2>
+                Enjoy the<br>
+                <em>little things.</em>
+            </h2>
+
+        </div>
+
+        <div class="closing-right">
+
+            <p>
+                Descansen, disfruten a su gente, coman rico y recarguen
+                energía. Nos esperan nuevos retos, pero por ahora toca
+                disfrutar estas fechas.
+            </p>
+
+            <p class="closing-bold">
+                ¡Feliz Navidad y un excelente Año Nuevo!
+            </p>
+
+            <div class="signature-line"></div>
+
+            <p class="signature">
+                Ing. y Exvicepresidente<br>
+                <strong>Aldair Contreras</strong>
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+
+    <span>BUILT, NOT BOUGHT.</span>
+
+    <span>
+        HTML / CSS / JS
+        <b>✳</b>
+        ALDAIR CONTRERAS
+    </span>
+
+    <span>END OF TRANSMISSION — 2026</span>
+
+</footer>
+
+<!-- VENTANA INTERACTIVA -->
+
+<div class="modal" id="letterModal"
+     aria-hidden="true"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTitle">
+
+    <div class="modal-card">
+
+        <button class="close-modal" id="closeLetter"
+                aria-label="Cerrar">
+            ×
+        </button>
+
+        <p class="eyebrow red">
+            A NOTE FROM ALDAIR
+        </p>
+
+        <h2 id="modalTitle">
+            No template.<br>
+            <em>Just good wishes.</em>
+        </h2>
+
+        <p>
+            Puede que no seamos el grupo más tranquilo, pero seguro
+            tenemos historias para recordar de este semestre.
+
+            Gracias por los momentos compartidos. Les deseo una
+            Navidad llena de paz, alegría y buenos recuerdos.
+        </p>
+
+        <p class="modal-sign">
+            — Aldair Contreras <span>✳</span>
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+// ELEMENTOS
+
+const modal = document.getElementById("letterModal");
+
+const openButton = document.getElementById("openLetter");
+
+const closeButton = document.getElementById("closeLetter");
+
+
+// ABRIR MENSAJE
+
+function openLetter() {
+
+    modal.classList.add("open");
+
+    modal.setAttribute("aria-hidden", "false");
+
+    closeButton.focus();
+
+}
+
+
+// CERRAR MENSAJE
+
+function closeLetter() {
+
+    modal.classList.remove("open");
+
+    modal.setAttribute("aria-hidden", "true");
+
+    openButton.focus();
+
+}
+
+
+// EVENTOS
+
+openButton.addEventListener("click", openLetter);
+
+closeButton.addEventListener("click", closeLetter);
+
+
+// CERRAR AL HACER CLIC FUERA
+
+modal.addEventListener("click", (event) => {
+
+    if (event.target === modal) {
+        closeLetter();
+    }
+
+});
+
+
+// CERRAR CON ESCAPE
+
+document.addEventListener("keydown", (event) => {
+
+    if (
+        event.key === "Escape" &&
+        modal.classList.contains("open")
+    ) {
+        closeLetter();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
